@@ -129,16 +129,62 @@ a {
 }
 
 .brand {
-  padding: 8px 18px 8px 8px;
+  min-height: 46px;
+  padding: 0 18px;
   border-radius: 999px;
-  font-size: 1.04rem;
-  font-weight: 700;
+  font-size: 1.08rem;
+  font-weight: 780;
+  letter-spacing: -0.02em;
 }
 
 .brand__text {
-  display: grid;
-  gap: 1px;
+  display: block;
   line-height: 1;
+}
+
+.journey-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  border-radius: 999px;
+  padding: 0 7px 0 17px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 28px rgba(15, 24, 31, 0.08);
+  font-size: 0.86rem;
+  font-weight: 780;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.journey-link__arrow {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  place-items: center;
+  color: #fff;
+  background: var(--ink);
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.journey-link:hover,
+.journey-link:focus-visible {
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(15, 24, 31, 0.14);
+  transform: translateY(-2px);
+}
+
+.journey-link:hover .journey-link__arrow,
+.journey-link:focus-visible .journey-link__arrow {
+  transform: translateX(3px);
 }
 
 .brand__text small {
@@ -841,9 +887,68 @@ h1 {
   white-space: nowrap;
 }
 
+.time-picker {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 44px;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel-strong);
+  overflow: hidden;
+}
+
+.time-picker .time-picker__segment {
+  min-height: 46px;
+  border: 0;
+  border-radius: 0;
+  padding: 0 4px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.time-picker .time-picker__segment:focus {
+  box-shadow: none;
+}
+
+.time-picker__separator {
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 720;
+}
+
+.time-picker__icon {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+}
+
+.time-picker .time-picker__native {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: 44px;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
 .field input:focus,
 .field select:focus,
-.date-picker:focus-within {
+.date-picker:focus-within,
+.time-picker:focus-within {
   border-color: rgba(15, 118, 110, 0.58);
   box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
 }
@@ -930,6 +1035,93 @@ h1 {
 .secondary-action.is-disabled {
   pointer-events: none;
   opacity: 0.48;
+}
+
+@media (min-width: 900px) {
+  .hero__content {
+    padding-top: 24px;
+    padding-bottom: 30px;
+  }
+
+  .booking {
+    padding: 16px 18px;
+  }
+
+  .booking__head {
+    margin-bottom: 12px;
+  }
+
+  .booking h2 {
+    font-size: 1.58rem;
+  }
+
+  .field-grid {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .field {
+    gap: 6px;
+  }
+
+  .field input,
+  .field select,
+  .date-picker,
+  .date-picker__value,
+  .time-picker {
+    min-height: 46px;
+  }
+
+  .quick-place-groups {
+    margin-bottom: 10px;
+  }
+
+  .quick-place {
+    min-height: 32px;
+  }
+
+  .passenger-options {
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+
+  .passenger-option {
+    min-height: 48px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .stepper strong {
+    min-height: 36px;
+  }
+
+  .stepper__button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .summary {
+    min-height: 64px;
+    margin: 6px 0 10px;
+    padding: 8px 0;
+  }
+
+  .summary strong {
+    font-size: 1.85rem;
+  }
+
+  .contact-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .primary-action,
+  .secondary-action {
+    min-height: 48px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
 }
 
 .details {
@@ -1145,6 +1337,8 @@ h1 {
   }
 
   .topbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     position: absolute;
     top: calc(22px + env(safe-area-inset-top));
     right: 10px;
@@ -1153,19 +1347,17 @@ h1 {
     width: auto;
     margin: 0;
     padding: 0;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 8px;
+    align-items: start;
+    gap: 6px 8px;
   }
 
   .brand {
     display: flex;
     gap: 8px;
-    max-width: min(60vw, 250px);
-    min-height: 46px;
-    padding: 7px 12px 7px 7px;
-    font-size: 0.98rem;
+    max-width: 118px;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 0.92rem;
   }
 
   .brand__mark {
@@ -1181,13 +1373,40 @@ h1 {
   }
 
   .topbar__actions {
-    flex: 0 0 auto;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    justify-content: end;
     gap: 6px;
     min-width: 0;
   }
 
+  .journey-link {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: end;
+    min-height: 34px;
+    gap: 7px;
+    padding: 0 5px 0 12px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .journey-link__arrow {
+    width: 26px;
+    height: 26px;
+    font-size: 0.82rem;
+  }
+
+  .language-menu {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+  }
+
   .quick-links {
+    grid-column: 2;
+    grid-row: 1;
     display: flex;
     flex: 0 0 auto;
     gap: 6px;
@@ -1229,6 +1448,7 @@ h1 {
   }
 
   .language-menu__list {
+    z-index: 40;
     min-width: 64px;
     border-radius: 14px;
   }
