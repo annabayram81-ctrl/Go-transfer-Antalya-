@@ -1,5 +1,29 @@
 (function(){
+  const googleAdsId="AW-18353045092";
+  const whatsappConversionId="AW-18353045092/iyFCCL_p8N4cEOT8tK9E";
+
   function addAsset(tag,attrs){if(document.querySelector(`${tag}[data-site-asset="${attrs["data-site-asset"]}"]`))return null;const node=document.createElement(tag);Object.assign(node,attrs);document.head.appendChild(node);return node}
+  if(!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${googleAdsId}"]`))addAsset("script",{async:true,src:`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`,"data-site-asset":"google-tag-aw-18353045092"});
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+  if(!window.__goTransferGoogleTagConfigured){window.__goTransferGoogleTagConfigured=true;window.gtag("js",new Date());window.gtag("config",googleAdsId)}
+
+  function isWhatsappUrl(value){
+    if(!value)return false;
+    if(value.toLowerCase().startsWith("whatsapp:"))return true;
+    try{return ["wa.me","www.wa.me","api.whatsapp.com","web.whatsapp.com","www.whatsapp.com"].includes(new URL(value,location.href).hostname.toLowerCase())}catch{return false}
+  }
+
+  if(!window.__goTransferWhatsappConversionBound){
+    window.__goTransferWhatsappConversionBound=true;
+    document.addEventListener("click",event=>{
+      if(!event.isTrusted||!(event.target instanceof Element))return;
+      const control=event.target.closest("a,button");
+      if(!control||!isWhatsappUrl(control.getAttribute("href")||control.getAttribute("formaction")))return;
+      window.gtag("event","conversion",{send_to:whatsappConversionId,event_timeout:2000});
+    },true);
+  }
+
   addAsset("link",{rel:"stylesheet",href:"/site-navigation.css?v=20260801-nav-1","data-site-asset":"navigation-style"});
   addAsset("link",{rel:"stylesheet",href:"/site-navigation-overrides.css?v=20260801-nav-2","data-site-asset":"navigation-overrides"});
   addAsset("link",{rel:"stylesheet",href:"/site-desktop-compact.css?v=20260801-nav-3","data-site-asset":"desktop-compact"});
