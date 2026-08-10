@@ -4,6 +4,11 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/place-page.js": {
+      "includeFiles": "place-placeholder.html"
+    }
+  },
   "rewrites": [
     {
       "source": "/images/:path*",
@@ -14,12 +19,71 @@
       "destination": "/route-detail"
     },
     {
+      "source": "/routes/belek",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/alanya",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/side",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/konyaalti",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/beldibi",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/goynuk",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/kemer",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/kiris",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/camyuva",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/tekirova",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/olympos",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/cirali",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/adrasan",
+      "destination": "/route-detail"
+    },
+    {
+      "source": "/routes/kumluca",
+      "destination": "/route-detail"
+    },
+    {"source":"/routes/finike","destination":"/route-detail"},
+    {"source":"/routes/demre","destination":"/route-detail"},
+    {"source":"/routes/kas","destination":"/route-detail"},
+    {
       "source": "/routes/:slug",
       "destination": "/route-placeholder"
     },
     {
       "source": "/places/:slug",
-      "destination": "/place-placeholder"
+      "destination": "/api/place-page?slug=:slug"
     }
   ]
 }

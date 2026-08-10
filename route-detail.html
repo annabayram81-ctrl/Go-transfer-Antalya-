@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="ru">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18353045092"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-18353045092');
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
@@ -11,8 +20,8 @@
     <meta name="theme-color" content="#111316" />
     <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/app-icon-512.png" />
-    <link rel="stylesheet" href="/styles.css?v=20260727-pwa-52" />
-    <link rel="stylesheet" href="/route-detail.css?v=20260727-pwa-55" />
+    <link rel="stylesheet" href="/styles.css?v=20260728-pwa-58" />
+    <link rel="stylesheet" href="/route-detail.css?v=20260728-pwa-73" />
   </head>
   <body class="route-detail-page">
     <header class="route-detail-topbar">
@@ -21,15 +30,19 @@
       </a>
       <div class="topbar__actions">
         <a class="route-detail-back" href="/routes">Назад к направлениям</a>
+        <div class="quick-links" aria-label="Связаться с оператором">
+          <a class="topbar__icon-link topbar__icon-link--whatsapp topbar__icon-link--compact" href="https://wa.me/905346801828" target="_blank" rel="noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.2.3 11.7c0 2.1.5 4.1 1.6 5.9L0 24l6.6-1.7a12 12 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.2 11.8-11.7 0-3.1-1.2-6.1-3.5-8.5ZM12.2 21.7a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.9 1 1-3.8-.2-.4a9.7 9.7 0 0 1-1.5-5.2c0-5.4 4.4-9.7 9.8-9.7 2.6 0 5.1 1 6.9 2.9a9.6 9.6 0 0 1 2.9 6.9c.1 5.5-4.3 9.9-9.6 9.9Zm5.4-7.3c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.1-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2.1-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4 0-.3-.3-.4-.6-.6Z" /></svg><span>WhatsApp</span></a>
+          <a class="topbar__icon-link topbar__icon-link--telegram topbar__icon-link--compact" href="https://t.me/AnnaBayram07" target="_blank" rel="noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4.8 17.8 20c-.2.9-.8 1.1-1.6.7l-4.4-3.2-2.1 2c-.2.2-.4.4-.9.4l.3-4.5L17.4 8c.4-.3-.1-.5-.5-.2L6.6 14.3 2.2 13c-1-.3-1-.9.2-1.4L19.7 4.9c.8-.3 1.5.2 1.3-.1Z" /></svg><span>Telegram</span></a>
+        </div>
         <div class="language-menu">
           <button class="language-menu__button" type="button" aria-label="Язык" aria-expanded="false">
             <span>RU</span>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.1 6.2 8 10.1l3.9-3.9" /></svg>
           </button>
           <div class="language-menu__list" role="listbox" aria-label="Язык">
-            <button class="language-menu__option is-active" type="button" role="option" aria-selected="true">RU</button>
-            <button class="language-menu__option" type="button" role="option" aria-disabled="true" disabled>TR</button>
-            <button class="language-menu__option" type="button" role="option" aria-disabled="true" disabled>EN</button>
+            <button class="language-menu__option is-active" data-language="ru" type="button" role="option" aria-selected="true">RU</button>
+            <button class="language-menu__option" data-language="tr" type="button" role="option" aria-selected="false">TR</button>
+            <button class="language-menu__option" data-language="en" type="button" role="option" aria-selected="false">EN</button>
           </div>
         </div>
       </div>
@@ -53,29 +66,13 @@
         </div>
       </section>
 
-      <section class="route-intro route-container" aria-labelledby="introTitle">
-        <div>
-          <p class="section-kicker">Ваш маршрут — ваши впечатления</p>
-          <h2 id="introTitle">Добавьте к трансферу то, что интересно именно вам</h2>
-          <p>
-            Превратите обычный трансфер в небольшое путешествие. Выберите одну или несколько остановок, а наш оператор рассчитает продолжительность и стоимость маршрута.
-          </p>
-        </div>
-        <ul>
-          <li>Стандартный трансфер проходит без остановок</li>
-          <li>Остановки выбираются дополнительно</li>
-          <li>Продолжительность и цена зависят от выбранного маршрута</li>
-          <li>Окончательный вариант подтверждает оператор</li>
-        </ul>
-      </section>
-
       <section class="route-section route-container" id="routeStops" aria-labelledby="directStopsTitle">
         <header class="route-section__head">
           <div>
             <p class="section-kicker">Рядом с прямым маршрутом</p>
             <h2 id="directStopsTitle">Удобно посетить по пути</h2>
           </div>
-          <p>Эти места удобно включить в поездку из аэропорта в Лару.</p>
+          <p id="directStopsDescription">Эти места удобно включить в поездку из аэропорта в Лару.</p>
         </header>
         <div class="stop-grid" id="directStops"></div>
       </section>
@@ -97,6 +94,22 @@
           </div>
           <div class="stop-grid" id="extraTrips"></div>
         </div>
+      </section>
+
+      <section class="route-intro route-container" aria-labelledby="introTitle">
+        <div>
+          <p class="section-kicker">Ваш маршрут — ваши впечатления</p>
+          <h2 id="introTitle">Как добавить остановки к трансферу</h2>
+          <p>
+            Выберите одну или несколько понравившихся остановок, а наш оператор рассчитает продолжительность и стоимость маршрута.
+          </p>
+        </div>
+        <ul>
+          <li>Стандартный трансфер проходит без остановок</li>
+          <li>Остановки выбираются дополнительно</li>
+          <li>Продолжительность и цена зависят от выбранного маршрута</li>
+          <li>Окончательный вариант подтверждает оператор</li>
+        </ul>
       </section>
 
       <section class="route-help route-container">
@@ -121,7 +134,10 @@
       </div>
       <a id="selectionOperatorLink" href="#" target="_blank" rel="noreferrer">Обсудить маршрут с оператором</a>
     </aside>
+    <button class="mobile-back-button" id="mobileBackButton" type="button" aria-label="Вернуться назад">← <span>Назад</span></button>
 
-    <script type="module" src="/route-detail.js?v=20260727-pwa-55"></script>
+    <script src="/whatsapp-conversion.js?v=20260809-1"></script>
+    <script type="module" src="/route-detail.js?v=20260728-pwa-78"></script>
+    <script src="/gift-promo.js?v=20260809-1"></script>
   </body>
 </html>

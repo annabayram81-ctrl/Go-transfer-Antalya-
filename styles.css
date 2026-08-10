@@ -129,6 +129,9 @@ a {
 }
 
 .brand {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: max-content;
   min-height: 46px;
   padding: 0 18px;
   border-radius: 999px;
@@ -232,11 +235,30 @@ a {
 
 .topbar__icon-link--whatsapp {
   color: white;
-  background: rgba(25, 135, 84, 0.86);
+  background: #18a85b;
+  box-shadow: 0 8px 20px rgba(24, 168, 91, 0.26);
 }
 
 .topbar__icon-link--telegram {
-  background: rgba(230, 247, 255, 0.72);
+  color: #fff;
+  background: #229ed9;
+  box-shadow: 0 8px 20px rgba(34, 158, 217, 0.24);
+}
+
+.topbar__icon-link--compact {
+  width: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
+}
+
+.topbar__icon-link--compact span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .language-menu {
@@ -455,6 +477,24 @@ h1 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 12px;
+}
+
+.route-fields {
+  position: relative;
+}
+
+.route-fields__swap {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  z-index: 6;
+  width: 36px;
+  height: 36px;
+  border-color: rgba(15, 118, 110, 0.24);
+  color: var(--accent-strong);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 20px rgba(15, 24, 31, 0.14);
+  transform: translateX(-50%);
 }
 
 .field-grid--triple {
@@ -885,6 +925,27 @@ h1 {
   font-weight: 400;
   text-align: center;
   white-space: nowrap;
+}
+
+.mobile-back-button {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 80;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0 18px;
+  color: #fff;
+  background: rgba(17, 19, 22, 0.94);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  font: inherit;
+  font-weight: 760;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
 }
 
 .time-picker {
@@ -1354,7 +1415,9 @@ h1 {
   .brand {
     display: flex;
     gap: 8px;
-    max-width: 118px;
+    width: max-content;
+    min-width: max-content;
+    max-width: none;
     min-height: 40px;
     padding: 0 12px;
     font-size: 0.92rem;
@@ -1413,9 +1476,9 @@ h1 {
   }
 
   .topbar__icon-link {
-    min-width: 34px;
-    width: 34px;
-    min-height: 34px;
+    min-width: 42px;
+    width: 42px;
+    min-height: 42px;
     gap: 0;
     padding: 0;
   }
@@ -1430,8 +1493,8 @@ h1 {
   }
 
   .topbar__icon-link svg {
-    width: 17px;
-    height: 17px;
+    width: 20px;
+    height: 20px;
   }
 
   .language-menu__button {
@@ -1570,22 +1633,31 @@ h1 {
   }
 
   .booking__head {
+    align-items: flex-start;
     gap: 10px;
     margin-bottom: 14px;
   }
 
   .booking__title-row {
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .payment-badge {
     min-height: 29px;
+    border-color: rgba(15, 139, 84, 0.58);
     padding: 0 9px;
+    color: #075d3e;
+    background: #b7f7ce;
+    box-shadow:
+      0 0 0 2px rgba(74, 205, 127, 0.1),
+      0 8px 20px rgba(30, 142, 105, 0.24);
     font-size: 0.64rem;
+    font-weight: 860;
   }
 
   .booking h2 {
-    font-size: clamp(1.24rem, 6.1vw, 1.56rem);
+    font-size: clamp(1.16rem, 5vw, 1.35rem);
   }
 
   .icon-button {
@@ -1605,6 +1677,15 @@ h1 {
   .field-grid {
     gap: 9px;
     margin-bottom: 9px;
+  }
+
+  .route-fields__swap {
+    top: calc(50% + 10.75px);
+    right: 9px;
+    left: auto;
+    width: 30px;
+    height: 30px;
+    transform: translateY(-50%);
   }
 
   .field {
@@ -1684,6 +1765,16 @@ h1 {
   }
 }
 
+@media (max-width: 900px), (display-mode: standalone) {
+  .mobile-back-button {
+    display: inline-flex;
+  }
+
+  body:has(.mobile-back-button) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1710,11 +1801,15 @@ h1 {
   }
 
   .booking__head {
-    align-items: center;
+    align-items: flex-start;
+  }
+
+  .booking__title-row {
+    width: 100%;
   }
 
   .booking h2 {
-    font-size: 1.24rem;
+    font-size: 1.16rem;
   }
 
   .install-banner {

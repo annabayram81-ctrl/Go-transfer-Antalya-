@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="ru">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18353045092"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-18353045092');
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, follow" />
@@ -8,7 +17,7 @@
     <title>Маршрут готовится — GoTransfer</title>
     <meta name="theme-color" content="#111316" />
     <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/styles.css?v=20260727-pwa-52" />
+    <link rel="stylesheet" href="/styles.css?v=20260728-pwa-58" />
     <link rel="stylesheet" href="/routes.css?v=20260727-pwa-50" />
   </head>
   <body class="route-placeholder-page">
@@ -23,5 +32,26 @@
         <a href="/routes">Вернуться к направлениям <b aria-hidden="true">→</b></a>
       </section>
     </main>
+    <button class="mobile-back-button" id="mobileBackButton" type="button" aria-label="Вернуться назад">← <span>Назад</span></button>
+    <script type="module">
+      import { getLanguage, setupBackButton } from "/journey-language.js?v=20260727-pwa-60";
+      const copy = {
+        ru: ["Новый VIP-маршрут", "Маршрут готовится.", "Скоро здесь появятся интересные остановки и варианты поездки.", "Вернуться к направлениям", "Назад"],
+        en: ["New VIP route", "This route is being prepared.", "Interesting stops and travel options will appear here soon.", "Back to destinations", "Back"],
+        tr: ["Yeni VIP rota", "Bu rota hazırlanıyor.", "Yakında burada ilginç duraklar ve yolculuk seçenekleri yer alacak.", "Rotalara dön", "Geri"],
+      };
+      const language = getLanguage();
+      const text = copy[language];
+      document.documentElement.lang = language;
+      const section = document.querySelector(".route-placeholder section");
+      section.querySelector("p").textContent = text[0];
+      section.querySelector("h1").textContent = text[1];
+      section.querySelector("span").textContent = text[2];
+      section.querySelector("a").childNodes[0].textContent = `${text[3]} `;
+      document.querySelector("#mobileBackButton span").textContent = text[4];
+      setupBackButton(document.querySelector("#mobileBackButton"), "/routes");
+    </script>
+    <script src="/whatsapp-conversion.js?v=20260809-1"></script>
+    <script src="/gift-promo.js?v=20260809-1"></script>
   </body>
 </html>
