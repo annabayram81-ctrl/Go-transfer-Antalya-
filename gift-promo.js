@@ -78,7 +78,7 @@
 
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/gift-promo.css?v=20260809-2";
+  style.href = "/gift-promo.css?v=20260810-1";
   document.head.append(style);
 
   const root = document.createElement("div");
