@@ -5,6 +5,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
+    "api/home-page.js": {
+      "includeFiles": ["i18n-content.js", "index.html"]
+    },
     "api/place-page.js": {
       "includeFiles": "place-placeholder.html"
     },
@@ -16,6 +19,22 @@
     {
       "source": "/images/:path*",
       "destination": "/public/images/:path*"
+    },
+    {
+      "source": "/:lang(ru|en|tr|de|ar)",
+      "destination": "/api/home-page?localized=1&lang=:lang"
+    },
+    {
+      "source": "/:lang(ru|en|tr|de|ar)/routes/:slug",
+      "destination": "/api/route-page?localized=1&lang=:lang&slug=:slug"
+    },
+    {
+      "source": "/:lang(ru|en|tr|de|ar)/places/:slug",
+      "destination": "/api/place-page?localized=1&lang=:lang&slug=:slug"
+    },
+    {
+      "source": "/",
+      "destination": "/api/home-page"
     },
     {
       "source": "/routes/:slug",

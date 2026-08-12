@@ -1,32 +1,42 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { places } from "../route-data.js";
-import { applySeoMetadata } from "./seo-html.js";
+import { defaultLanguage, placeTranslations } from "../i18n-content.js";
+import { localizedPath, permanentRedirect, renderNotFound, renderPage, sendHtml, validLanguage } from "./localized-html.js";
 
-const templatePath = join(process.cwd(), "place-placeholder.html");
 const placesBySlug = Object.fromEntries(places.map((place) => [place.slug, place]));
+function first(value) { return Array.isArray(value) ? value[0] : value; }
+
+function russianContent(place) {
+  return {
+    title: `${place.title}: что посмотреть | GoTransfer`,
+    description: place.seoDescription,
+    h1: place.title,
+    lead: place.intro || place.description,
+    sections: [
+      ...(place.highlights || []).map(({ title, text }) => ({ title, text })),
+      { title: "Планирование остановки", text: place.visitNote },
+    ],
+  };
+}
 
 export default async function handler(req, res) {
-  const requestedSlug = Array.isArray(req.query?.slug) ? req.query.slug[0] : req.query?.slug;
-  const slug = typeof requestedSlug === "string" && /^[a-z0-9-]+$/.test(requestedSlug) ? requestedSlug : "";
+  const slug = /^[a-z0-9-]+$/.test(first(req.query?.slug) || "") ? first(req.query.slug) : "";
   const place = placesBySlug[slug];
+  const isLocalized = first(req.query?.localized) === "1";
+  const requestedLanguage = validLanguage(first(req.query?.lang));
 
-  if (!place) {
-    res.setHeader("Content-Type", "text/html; charset=utf-8");
-    res.status(404).send('<!doctype html><html lang="ru"><head><meta name="robots" content="noindex, follow"><title>Место не найдено — GoTransfer</title></head><body>Место не найдено.</body></html>');
+  if (!isLocalized && place) {
+    const redirectLanguage = requestedLanguage && (requestedLanguage === defaultLanguage || placeTranslations[slug]?.[requestedLanguage]) ? requestedLanguage : defaultLanguage;
+    permanentRedirect(res, localizedPath(redirectLanguage, `/places/${slug}`));
     return;
   }
 
-  const canonical = `https://gotransfer.my/places/${place.slug}`;
-  const template = await readFile(templatePath, "utf8");
-  const html = applySeoMetadata(template, {
-    title: `${place.title}: что посмотреть | GoTransfer`,
-    description: place.seoDescription,
-    robots: "index, follow",
-    canonical,
-  });
+  const language = requestedLanguage || defaultLanguage;
+  const content = language === defaultLanguage ? (placeTranslations[slug]?.ru || (place && russianContent(place))) : placeTranslations[slug]?.[language];
+  if (!place || !content) {
+    sendHtml(res, 404, renderNotFound(language), req.method);
+    return;
+  }
 
-  res.setHeader("Content-Type", "text/html; charset=utf-8");
-  res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
-  res.status(200).send(req.method === "HEAD" ? "" : html);
+  const availableLanguages = [defaultLanguage, ...Object.keys(placeTranslations[slug] || {}).filter((item) => item !== defaultLanguage)];
+  sendHtml(res, 200, renderPage({ language, path: `/places/${slug}`, image: place.image, availableLanguages, entity: place, pageType: "place", ...content }), req.method);
 }
