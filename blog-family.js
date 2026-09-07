@@ -1,5 +1,11 @@
 (function () {
-  const restoredArticleSlugs = new Set(["welcome-to-my-turkey", "our-first-car-gotransfer-story"]);
+  const restoredArticleSlugs = new Set([
+    "welcome-to-my-turkey",
+    "our-first-car-gotransfer-story",
+    "what-happens-after-booking-transfer",
+    "how-we-welcome-first-time-guests",
+    "why-multilingual-transfer-support-matters",
+  ]);
   if (window.GoTransferEditorial?.articles) {
     window.GoTransferEditorial.articles = window.GoTransferEditorial.articles.filter((article) => restoredArticleSlugs.has(article.slug));
   }
@@ -66,6 +72,22 @@
         "GoTransfer’ın insanları: ailemizle tanışın"
       ],
       signature: ["Sevgiyle,", "Anna", "GoTransfer ailesi"]
+    },
+    de: {
+      kicker: "Annas persönlicher Blog", title: "Der GoTransfer-Blog — Geschichten unserer Familie",
+      intro: "Über die Türkei, Reisen, Menschen und unsere tägliche Arbeit — warm und ehrlich erzählt wie bei einem Kaffee.",
+      futureTitle: "Worüber ich als Nächstes schreibe", futureIntro: "Diese Themen folgen nach und nach — persönlich, praktisch und ohne Werbesprache.",
+      readNow: "Artikel lesen", soon: "Demnächst",
+      topics: ["Wie unser Familienunternehmen GoTransfer entstand", "Was nach der Buchung eines Transfers passiert", "Wie wir Gäste bei ihrer ersten Reise in die Türkei empfangen", "Warum Russisch, Englisch und Türkisch für unsere Arbeit wichtig sind", "Orte in der Türkei, die wir selbst lieben", "Geschichten aus unserer Arbeit ohne persönliche Kundendaten", "Nützliche Tipps vor einer Reise in die Türkei", "Entspanntes Reisen mit Kindern", "Was tun, wenn der Flug verspätet ist?", "Die Menschen hinter GoTransfer: unsere Familie"],
+      signature: ["Herzlich,", "Anna", "Die GoTransfer-Familie"]
+    },
+    ar: {
+      kicker: "مدونة آنا الشخصية", title: "مدونة GoTransfer — حكايات من عائلتنا",
+      intro: "عن تركيا والسفر والناس وعملنا اليومي، بصدق ودفء كما لو كنا نتحدث حول فنجان قهوة.",
+      futureTitle: "ما سأرويه لاحقاً", futureIntro: "هذه موضوعات المقالات القادمة، أضيفها تدريجياً بأسلوب شخصي ومفيد بعيداً عن لغة الإعلانات.",
+      readNow: "اقرأ المقال", soon: "قريباً",
+      topics: ["كيف بدأت شركتنا العائلية GoTransfer", "ماذا يحدث بعد حجز خدمة النقل؟", "كيف نستقبل القادمين إلى تركيا للمرة الأولى؟", "لماذا تهم الروسية والإنجليزية والتركية في عملنا؟", "أماكن في تركيا تحبها عائلتنا", "قصص حقيقية من عملنا مع حماية خصوصية الضيوف", "نصائح مفيدة قبل السفر إلى تركيا", "كيف تسافر مع الأطفال بهدوء وراحة؟", "ماذا تفعل عند تأخر الرحلة؟", "تعرفوا إلى عائلة GoTransfer"],
+      signature: ["مع خالص المحبة،", "آنا", "عائلة GoTransfer"]
     }
   };
 
@@ -73,12 +95,16 @@
     title: {
       ru: "Здравствуйте, я Анна. Добро пожаловать в блог семьи GoTransfer",
       en: "Hello, I’m Anna. Welcome to the GoTransfer family blog",
-      tr: "Merhaba, ben Anna. GoTransfer aile bloguna hoş geldiniz"
+      tr: "Merhaba, ben Anna. GoTransfer aile bloguna hoş geldiniz",
+      de: "Hallo, ich bin Anna. Willkommen im Familienblog von GoTransfer",
+      ar: "مرحباً، أنا آنا. أهلاً بكم في مدونة عائلة GoTransfer"
     },
     description: {
       ru: "Почему мы решили вести этот блог и что для нашей семьи значит встречать гостей в Турции с заботой, вниманием и спокойствием.",
       en: "Why we started this blog, and what it means to our family to welcome people to Turkey with care, attention and calm.",
-      tr: "Bu blogu neden açtığımızı ve Türkiye’ye gelen misafirleri özenle, dikkatle ve huzurla karşılamanın ailemiz için ne ifade ettiğini anlatıyorum."
+      tr: "Bu blogu neden açtığımızı ve Türkiye’ye gelen misafirleri özenle, dikkatle ve huzurla karşılamanın ailemiz için ne ifade ettiğini anlatıyorum.",
+      de: "Warum wir diesen Blog begonnen haben und was es unserer Familie bedeutet, Gäste in der Türkei aufmerksam, fürsorglich und ruhig zu empfangen.",
+      ar: "لماذا بدأنا هذه المدونة، وماذا يعني لعائلتنا أن نستقبل ضيوف تركيا بالاهتمام والعناية والهدوء."
     },
     headings: {
       work: { ru: "Не просто поездка из точки А в точку Б", en: "More than getting from A to B", tr: "A noktasından B noktasına gitmekten daha fazlası" },
@@ -194,7 +220,7 @@
       if (grid) {
         const section = document.createElement("section");
         section.className = "blog-future";
-        const published = ["our-first-car-gotransfer-story", "what-happens-after-booking-transfer"];
+        const published = ["our-first-car-gotransfer-story", "what-happens-after-booking-transfer", "how-we-welcome-first-time-guests", "why-multilingual-transfer-support-matters"];
         section.innerHTML = `<div class="blog-future__intro"><span>${current.kicker}</span><h2>${current.futureTitle}</h2><p>${current.futureIntro}</p></div><ol>${current.topics.map((topic, index) => published[index] ? `<li class="is-published"><a href="/blog/${published[index]}?lang=${language()}"><span>${String(index + 1).padStart(2, "0")}</span><p>${topic}</p><small>${current.readNow}</small><strong aria-hidden="true">→</strong></a></li>` : `<li class="is-upcoming"><span>${String(index + 1).padStart(2, "0")}</span><p>${topic}</p><small>${current.soon}</small></li>`).join("")}</ol>`;
         grid.after(section);
       }

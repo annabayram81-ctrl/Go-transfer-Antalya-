@@ -4,21 +4,27 @@
     image: "/images/blog/first-gotransfer-car-2023.jpg",
     published: "2026-08-01",
     reading: 8,
-    category: { ru: "Наша история", en: "Our story", tr: "Hikâyemiz" },
+    category: { ru: "Наша история", en: "Our story", tr: "Hikâyemiz", de: "Unsere Geschichte", ar: "قصتنا" },
     title: {
       ru: "С первой машины началась большая история GoTransfer",
       en: "The GoTransfer story began with our first car",
-      tr: "GoTransfer’ın büyük hikâyesi ilk aracımızla başladı"
+      tr: "GoTransfer’ın büyük hikâyesi ilk aracımızla başladı",
+      de: "Die große Geschichte von GoTransfer begann mit unserem ersten Auto",
+      ar: "بدأت قصة GoTransfer الكبيرة بسيارتنا الأولى"
     },
     description: {
       ru: "Анна рассказывает, как первая машина, купленная в 2023 году, стала началом семейного дела, построенного на доверии и заботе.",
       en: "Anna shares how the first car we bought in 2023 became the beginning of a family business built on trust and care.",
-      tr: "Anna, 2023 yılında aldığımız ilk aracın güven ve özen üzerine kurulan aile işimizin başlangıcına nasıl dönüştüğünü anlatıyor."
+      tr: "Anna, 2023 yılında aldığımız ilk aracın güven ve özen üzerine kurulan aile işimizin başlangıcına nasıl dönüştüğünü anlatıyor.",
+      de: "Anna erzählt, wie unser erstes Auto im Jahr 2023 zum Beginn eines Familienunternehmens wurde, das auf Vertrauen und Fürsorge beruht.",
+      ar: "تروي آنا كيف أصبحت سيارتنا الأولى التي اشتريناها عام 2023 بداية عمل عائلي قائم على الثقة والاهتمام."
     },
     alt: {
       ru: "Анна, продавец и первая машина GoTransfer, купленная в 2023 году",
       en: "Anna, the seller and GoTransfer’s first car, bought in 2023",
-      tr: "Anna, satıcı ve 2023 yılında alınan ilk GoTransfer aracı"
+      tr: "Anna, satıcı ve 2023 yılında alınan ilk GoTransfer aracı",
+      de: "Anna, der Verkäufer und das erste GoTransfer-Auto aus dem Jahr 2023",
+      ar: "آنا والبائع وأول سيارة لـ GoTransfer اشتريناها عام 2023"
     },
     sections: {
       ru: [
@@ -131,12 +137,28 @@
           "İlk aracımızla çekilen bu fotoğraf ise bana her şeyin nerede başladığını daima hatırlatacak.",
           "Güvenle, büyük bir sorumlulukla ve başka bir insanın yolculuğunu biraz daha huzurlu hâle getirme isteğiyle."
         ]}
+      ],
+      de: [
+        { paragraphs: ["Auf diesem Foto sind ich, der Verkäufer und unser erstes Auto. Wir kauften es 2023, ohne zu ahnen, wie wichtig dieser Tag für unsere Familie und GoTransfer werden würde.", "Ich heiße Anna und lebe seit zwanzig Jahren mit meiner Familie in der Türkei. Ich erinnere mich gut daran, wie schwierig ein fremdes Land sein kann, wenn man seine Sprache noch nicht spricht.", "Darum ist GoTransfer für mich viel mehr als Autos und Fahrten: Es bedeutet, Menschen verständlich und ehrlich zu helfen."] },
+        { heading: "Unser erstes Auto und der Anfang", paragraphs: ["Mit dem ersten Auto kamen Freude und große Verantwortung. Unsere Gäste vertrauen uns ihre Zeit, Sicherheit und manchmal ihren ersten Eindruck von der Türkei an.", "Wir wollten sie nicht nur von A nach B bringen, sondern willkommen heißen, alles erklären und die Reise ruhig beginnen lassen."] },
+        { heading: "Wir möchten, dass Gäste wiederkommen", paragraphs: ["Eine einzelne abgeschlossene Fahrt war für uns nie das wichtigste Ergebnis. Entscheidend ist, dass ein Gast zufrieden wiederkommt und uns seiner Familie oder Freunden empfiehlt.", "So entstand Schritt für Schritt ein Netzwerk aus persönlichen Empfehlungen und Vertrauen."] },
+        { heading: "Heute ist GoTransfer mehr als ein Auto", paragraphs: ["Heute arbeiten wir mit sorgfältig ausgewählten Fahrern und Partnern, denen wir vertrauen. So können wir oft auch bei kurzfristigen Anfragen helfen.", "Hinter jeder Buchung stehen echte Menschen. Mit Russisch, Türkisch und Englisch helfen wir Gästen, Fahrern und Partnern, einander richtig zu verstehen."] },
+        { heading: "Ein Familienunternehmen, das mit Sorgfalt wächst", paragraphs: ["GoTransfer ist gewachsen, doch das Wichtigste blieb gleich: Jeder Fahrgast soll sich als unser Gast fühlen und wissen, dass er uns bei Fragen erreichen kann.", "In diesem Blog erzähle ich von unserer Familie, unserer Arbeit und unserem Leben in der Türkei. Das Foto mit dem ersten Auto erinnert mich daran, wo alles begann — mit Vertrauen, Verantwortung und dem Wunsch, eine Reise ein wenig ruhiger zu machen."] }
+      ],
+      ar: [
+        { paragraphs: ["تظهر في هذه الصورة أنا والبائع وسيارتنا الأولى التي اشتريناها عام 2023. لم أكن أعرف يومها مدى أهمية هذه اللحظة لعائلتنا ولمستقبل GoTransfer.", "اسمي آنا وأعيش مع عائلتي في تركيا منذ عشرين عاماً. ما زلت أتذكر صعوبة العيش في بلد غريب عندما لا تعرف لغته.", "لهذا تعني GoTransfer لي أكثر بكثير من السيارات والرحلات؛ إنها تعني مساعدة الناس بوضوح وصدق."] },
+        { heading: "سيارتنا الأولى وبداية الطريق", paragraphs: ["جلبت السيارة الأولى فرحاً ومسؤولية كبيرة. فالضيف يأتمننا على وقته وسلامته وأحياناً على انطباعه الأول عن تركيا.", "لم نرد نقله من مكان إلى آخر فقط، بل أردنا استقباله ومساعدته وشرح كل شيء كي تبدأ رحلته بهدوء."] },
+        { heading: "نريد لضيوفنا أن يعودوا إلينا", paragraphs: ["لم يكن إتمام رحلة واحدة هو أهم نتيجة بالنسبة لنا. الأهم أن يكون الضيف راضياً ويعود إلينا وينصح عائلته وأصدقاءه بخدمتنا.", "وهكذا نشأت خطوة بعد خطوة شبكة من الناس مبنية على التوصيات الشخصية والثقة."] },
+        { heading: "GoTransfer اليوم ليست سيارة واحدة", paragraphs: ["نعمل اليوم مع سائقين وشركاء مختارين بعناية ونثق بهم، لذلك يمكننا المساعدة حتى عندما يصل الطلب قبل الرحلة بوقت قصير.", "تقف وراء كل حجز أشخاص حقيقيون. وبفضل الروسية والتركية والإنجليزية نساعد الضيف والسائق والشريك على فهم بعضهم بدقة."] },
+        { heading: "عمل عائلي ينمو باهتمام", paragraphs: ["كبرت GoTransfer، لكن الأهم لم يتغير: نريد لكل راكب أن يشعر بأنه ضيفنا وأن يعرف أنه يستطيع التواصل معنا عند أي سؤال.", "سأروي في هذا المدونة قصص عائلتنا وعملنا وحياتنا في تركيا. وستذكرني صورة سيارتنا الأولى دائماً بأن كل شيء بدأ بالثقة والمسؤولية والرغبة في جعل رحلة شخص آخر أكثر هدوءاً."] }
       ]
     },
     signature: {
       ru: ["С теплом,", "Анна", "Семья GoTransfer"],
       en: ["Warmly,", "Anna", "The GoTransfer family"],
-      tr: ["Sevgiyle,", "Anna", "GoTransfer ailesi"]
+      tr: ["Sevgiyle,", "Anna", "GoTransfer ailesi"],
+      de: ["Herzlich,", "Anna", "Die GoTransfer-Familie"],
+      ar: ["مع خالص المحبة،", "آنا", "عائلة GoTransfer"]
     }
   };
 
