@@ -1,9 +1,12 @@
 import { writeFile } from "node:fs/promises";
 import { routes, places } from "../route-data.js";
 import { homeTranslations, placeTranslations, routeTranslations, supportedLanguages } from "../i18n-content.js";
+import { publishedBlogSlugs } from "../blog-seo-data.js";
 
 const origin = "https://gotransfer.my";
 const urls = [];
+urls.push(`${origin}/blog`);
+for (const slug of publishedBlogSlugs) urls.push(`${origin}/blog/${slug}`);
 for (const language of supportedLanguages) {
   if (homeTranslations[language]) urls.push(`${origin}/${language}`);
 }

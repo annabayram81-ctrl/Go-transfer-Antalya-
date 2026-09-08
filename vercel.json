@@ -7,7 +7,8 @@
   "functions": {
     "api/home-page.js": { "includeFiles": "{i18n-content.js,index.html}" },
     "api/place-page.js": { "includeFiles": "place-placeholder.html" },
-    "api/route-page.js": { "includeFiles": "route-detail.html" }
+    "api/route-page.js": { "includeFiles": "route-detail.html" },
+    "api/blog-page.js": { "includeFiles": "{blog-article.html,blog-seo-data.js}" }
   },
   "headers": [
     {
@@ -39,7 +40,7 @@
   "rewrites": [
     { "source": "/return-transfer-ui.js", "destination": "/gift-promo.js" },
     { "source": "/return-transfer-ui.css", "destination": "/gift-promo.css" },
-    { "source": "/blog/:slug", "destination": "/blog-article" },
+    { "source": "/blog/:slug", "destination": "/api/blog-page?slug=:slug" },
     { "source": "/journeys/:slug", "destination": "/journey-detail" },
     {
       "source": "/images/:path*",
