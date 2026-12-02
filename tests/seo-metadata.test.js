@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import routeHandler from "../api/route-page.js";
 import placeHandler from "../api/place-page.js";
 import homeHandler from "../api/home-page.js";
+import blogHandler from "../api/blog-page.js";
+import { blogArticles, publishedBlogSlugs } from "../blog-seo-data.js";
 import { routes, places, placesBySlug } from "../route-data.js";
 import { homeTranslations, placeTranslations, routeTranslations, supportedLanguages } from "../i18n-content.js";
 
@@ -152,8 +154,22 @@ test("every Russian route and place is indexable", async () => {
   }
 });
 
+test("every published blog article has server-rendered canonical metadata", async () => {
+  for (const slug of publishedBlogSlugs) {
+    const result = await render(blogHandler, { slug, lang: "ru" });
+    assert.equal(result.statusCode, 200, slug);
+    const pageMetadata = metadata(result.body);
+    assert.equal(pageMetadata.canonical, `https://gotransfer.my/blog/${slug}`);
+    assert.match(result.body, new RegExp(`<title>${blogArticles[slug].title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+    assert.match(result.body, /name="robots" content="index, follow"/);
+  }
+  assert.equal((await render(blogHandler, { slug: "missing-article" })).statusCode, 404);
+});
+
 test("sitemap contains exactly the available canonical pages", () => {
   const expected = new Set();
+  expected.add("https://gotransfer.my/blog");
+  for (const slug of publishedBlogSlugs) expected.add(`https://gotransfer.my/blog/${slug}`);
   for (const language of supportedLanguages) {
     if (homeTranslations[language]) expected.add(`https://gotransfer.my/${language}`);
   }

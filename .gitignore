@@ -11,3 +11,20 @@ android/local.properties
 android/**/build/
 android/**/*.jks
 android/**/*.keystore
+android/**/*.p12
+*.gtsafe
+
+.env*
+
+# Local Codex/QA artifacts and disposable worktrees
+.codex-*
+*_worktree/
+.conversion_publish_worktree/
+.gift_safe_worktree/
+.promo_publish_worktree/
+.second_article_worktree/
+.tag_publish_worktree/
+live-*
+
+# Local Android signing material stays on the signing machine only
+android/signing/

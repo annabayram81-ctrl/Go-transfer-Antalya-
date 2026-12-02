@@ -22,13 +22,24 @@ test("Android app never requests fullscreen or immersive navigation", () => {
   assert.match(baseTheme, /android:windowFullscreen">false/);
 });
 
-test("Samsung three-button navigation is explicitly restored throughout lifecycle", () => {
+test("system navigation remains visible and Android 16 insets protect WebView content", () => {
   assert.match(activity, /setDecorFitsSystemWindows\(true\)/);
   assert.match(activity, /show\(WindowInsets\.Type\.statusBars\(\) or WindowInsets\.Type\.navigationBars\(\)\)/);
   assert.match(activity, /override fun onResume\(\)[\s\S]*?keepSystemBarsVisible\(\)/);
   assert.match(activity, /override fun onWindowFocusChanged\(hasFocus: Boolean\)[\s\S]*?keepSystemBarsVisible\(\)/);
   assert.match(activity, /APPEARANCE_LIGHT_NAVIGATION_BARS/);
-  assert.match(android15Theme, /windowOptOutEdgeToEdgeEnforcement">true/);
+  assert.match(activity, /Build\.VERSION\.SDK_INT < 36/);
+  assert.match(activity, /setOnApplyWindowInsetsListener/);
+  assert.match(activity, /getInsets\(WindowInsets\.Type\.systemBars\(\)\)/);
+  assert.doesNotMatch(android15Theme, /windowOptOutEdgeToEdgeEnforcement/);
+});
+
+test("Android release targets API 36 with a new Play version", () => {
+  const buildConfig = readFileSync("android/app/build.gradle.kts", "utf8");
+  assert.match(buildConfig, /compileSdk = 36/);
+  assert.match(buildConfig, /targetSdk = 36/);
+  assert.match(buildConfig, /versionCode = 3/);
+  assert.match(buildConfig, /versionName = "1\.0\.2"/);
 });
 
 test("Android app opens the canonical site where device language is detected", () => {

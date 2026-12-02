@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "node local-server.mjs",
     "start": "node local-server.mjs",
-    "build": "node scripts/generate-sitemap.mjs && node --check booking.js && node --check api/localized-html.js && node --check api/home-page.js && node --check api/route-page.js && node --check api/place-page.js",
+    "build": "node scripts/generate-sitemap.mjs && node --check booking.js && node --check api/localized-html.js && node --check api/home-page.js && node --check api/route-page.js && node --check api/place-page.js && node --check api/blog-page.js",
     "test": "node --test tests/*.test.js",
+    "audit:seo": "node scripts/audit-seo.mjs",
     "vercel": "node node_modules/vercel/dist/vc.js",
     "deploy": "node node_modules/vercel/dist/vc.js deploy --prod"
   },

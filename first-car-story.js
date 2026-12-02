@@ -6,36 +6,37 @@
     reading: 8,
     category: { ru: "Наша история", en: "Our story", tr: "Hikâyemiz", de: "Unsere Geschichte", ar: "قصتنا" },
     title: {
-      ru: "С первой машины началась большая история GoTransfer",
-      en: "The GoTransfer story began with our first car",
-      tr: "GoTransfer’ın büyük hikâyesi ilk aracımızla başladı",
-      de: "Die große Geschichte von GoTransfer begann mit unserem ersten Auto",
-      ar: "بدأت قصة GoTransfer الكبيرة بسيارتنا الأولى"
+      ru: "Как начался путь GoTransfer",
+      en: "How the GoTransfer journey began",
+      tr: "GoTransfer’ın yolculuğu nasıl başladı",
+      de: "Wie der Weg von GoTransfer begann",
+      ar: "كيف بدأت رحلة GoTransfer"
     },
     description: {
-      ru: "Анна рассказывает, как первая машина, купленная в 2023 году, стала началом семейного дела, построенного на доверии и заботе.",
-      en: "Anna shares how the first car we bought in 2023 became the beginning of a family business built on trust and care.",
-      tr: "Anna, 2023 yılında aldığımız ilk aracın güven ve özen üzerine kurulan aile işimizin başlangıcına nasıl dönüştüğünü anlatıyor.",
-      de: "Anna erzählt, wie unser erstes Auto im Jahr 2023 zum Beginn eines Familienunternehmens wurde, das auf Vertrauen und Fürsorge beruht.",
-      ar: "تروي آنا كيف أصبحت سيارتنا الأولى التي اشتريناها عام 2023 بداية عمل عائلي قائم على الثقة والاهتمام."
+      ru: "Анна рассказывает о совместном начале, непростой паузе и новом этапе GoTransfer как семейного дела с собственным автомобилем.",
+      en: "Anna shares the story of a shared beginning, a difficult pause and GoTransfer’s new chapter as a family business with its own vehicle.",
+      tr: "Anna, ortak başlangıcı, zorlu bir arayı ve GoTransfer’ın kendi aracıyla aile işi olarak başlayan yeni dönemini anlatıyor.",
+      de: "Anna erzählt vom gemeinsamen Anfang, einer schwierigen Pause und dem neuen Kapitel von GoTransfer als Familienunternehmen mit eigenem Fahrzeug.",
+      ar: "تروي آنا قصة البداية المشتركة، والتوقف الصعب، ثم المرحلة الجديدة لـ GoTransfer كعمل عائلي بسيارته الخاصة."
     },
     alt: {
-      ru: "Анна, продавец и первая машина GoTransfer, купленная в 2023 году",
-      en: "Anna, the seller and GoTransfer’s first car, bought in 2023",
-      tr: "Anna, satıcı ve 2023 yılında alınan ilk GoTransfer aracı",
-      de: "Anna, der Verkäufer und das erste GoTransfer-Auto aus dem Jahr 2023",
-      ar: "آنا والبائع وأول سيارة لـ GoTransfer اشتريناها عام 2023"
+      ru: "Анна рядом с автомобилем в начале профессионального пути в 2023 году",
+      en: "Anna beside a vehicle at the beginning of her professional journey in 2023",
+      tr: "Anna, 2023 yılında mesleki yolculuğunun başlangıcında bir aracın yanında",
+      de: "Anna neben einem Fahrzeug zu Beginn ihres beruflichen Weges im Jahr 2023",
+      ar: "آنا بجوار سيارة في بداية مسيرتها المهنية عام 2023"
     },
     sections: {
       ru: [
         { paragraphs: [
-          "На этой фотографии — я, продавец и наша первая машина. Мы купили её в 2023 году. Тогда я ещё не знала, насколько важным окажется этот день для нашей семьи и для будущего GoTransfer.",
+          "На этой фотографии — один из первых дней моего пути в трансферной работе. В 2023 году мы начинали это дело вместе с подругой и совместно приобрели автомобиль. Начало оказалось непростым: заказов было мало, а со временем наши взгляды на работу разошлись.",
+          "Когда партнёрство завершилось, мне пришлось на время остановить работу, чтобы мы могли спокойно разобраться между собой и каждая продолжила свой путь отдельно. Позже мы с семьёй приобрели собственный автомобиль и начали новый этап — уже как семейное дело GoTransfer.",
           "Меня зовут Анна. Я живу в Турции уже 20 лет. Здесь живёт вся моя семья: мой муж, наши дети и я. Турция давно стала для нас домом, но я прекрасно помню, как непросто бывает в чужой стране, особенно когда ещё не знаешь языка.",
           "Даже самые обычные вещи могут превратиться в настоящее испытание. Нужно что-то спросить, объяснить, договориться, понять другого человека — а нужных слов не хватает. В такие моменты особенно важно, чтобы рядом оказался человек, который не просто говорит на твоём языке, но и действительно хочет помочь.",
           "Наверное, именно поэтому для меня GoTransfer — это намного больше, чем просто машины и поездки."
         ]},
-        { heading: "Первая машина и начало нашего пути", paragraphs: [
-          "В 2023 году мы купили свою первую машину. Конечно, это был радостный момент, но вместе с радостью пришла и большая ответственность.",
+        { heading: "Начало пути и новый этап", paragraphs: [
+          "Первый опыт дал мне понимание этой работы и большой ответственности, которая приходит вместе с ней. А собственный семейный автомобиль стал для нас началом нового самостоятельного этапа.",
           "Мы понимали: человек, который садится в нашу машину, доверяет нам не только свой маршрут. Он доверяет нам своё время, безопасность, настроение, а иногда и первые впечатления от Турции.",
           "Особенно хорошо я понимаю тех, кто впервые прилетает в незнакомую страну. После перелёта человек может устать, растеряться или начать волноваться. Где искать машину? Как связаться с водителем? Что делать, если рейс задержался? Поймут ли меня?",
           "Мы хотели, чтобы рядом с нами таких переживаний становилось меньше.",
@@ -56,23 +57,24 @@
           "Для международного трансфера это не просто удобство. Это спокойствие, безопасность и уверенность в том, что тебя услышали."
         ]},
         { heading: "Семейное дело, которое выросло из заботы", paragraphs: [
-          "GoTransfer рос постепенно: от первой машины — к собственной сети надёжных водителей и партнёров.",
+          "GoTransfer рос постепенно: от нового семейного этапа с собственным автомобилем — к сети надёжных водителей и партнёров.",
           "Но главное для нас не изменилось.",
           "Мы по-прежнему хотим, чтобы каждый человек чувствовал себя не случайным пассажиром, а нашим гостем. Чтобы он знал: если возникнет вопрос или неожиданная ситуация, он сможет написать или позвонить нам — и мы постараемся помочь.",
           "В этом блоге я буду рассказывать о нашей семье, работе GoTransfer, жизни в Турции и людях, которых мы встречаем. Здесь будут полезные советы для путешественников, интересные места и настоящие истории из нашей повседневной жизни.",
-          "А фотография с нашей первой машиной всегда будет напоминать мне о том, с чего всё начиналось.",
+          "А эта фотография всегда будет напоминать мне о самом начале пути и о том, сколько важных решений было принято после него.",
           "С доверия, большой ответственности и простого желания сделать путешествие другого человека немного спокойнее."
         ]}
       ],
       en: [
         { paragraphs: [
-          "In this photograph, you can see me, the seller and our very first car. We bought it in 2023. At the time, I had no idea how important that day would become for our family — or for the future of GoTransfer.",
+          "This photograph captures one of the first days of my journey in the transfer business. In 2023, a friend and I started the business together and jointly purchased a vehicle. The beginning was difficult: there were few bookings, and over time our views on the work diverged.",
+          "When the partnership ended, I paused the work for a while so that we could calmly settle matters between us and each continue separately. Later, my family and I acquired our own vehicle and began a new chapter — GoTransfer as a family business.",
           "My name is Anna, and I have lived in Turkey for twenty years. My whole family is here: my husband, our children and me. Turkey has long been our home, but I still remember how difficult life in another country can feel, especially before you know the language.",
           "Even ordinary things can become a real challenge. You need to ask a question, explain something, make an arrangement or understand another person, but the words simply are not there. In those moments, it matters enormously to find someone who not only speaks your language, but genuinely wants to help.",
           "Perhaps that is why GoTransfer has always meant much more to me than cars and journeys."
         ]},
-        { heading: "Our first car and the beginning of the journey", paragraphs: [
-          "We bought our first car in 2023. It was a joyful moment, of course, but that joy came with a great deal of responsibility.",
+        { heading: "The beginning and a new chapter", paragraphs: [
+          "That first experience taught me about the work and the responsibility it carries. Our own family vehicle then marked the beginning of a new, independent chapter.",
           "We understood that when someone gets into our car, they are trusting us with more than a route. They are trusting us with their time, their safety, their peace of mind and sometimes their very first impression of Turkey.",
           "I understand especially well how it feels to arrive in an unfamiliar country for the first time. After a flight, a person may be tired, disoriented or anxious. Where is the car? How do I reach the driver? What happens if my flight is delayed? Will anyone understand me?",
           "We wanted people to have fewer of those worries when they travelled with us.",
@@ -93,23 +95,24 @@
           "For an international transfer, that is more than convenience. It brings calm, safety and the confidence that you have truly been heard."
         ]},
         { heading: "A family business that grew from care", paragraphs: [
-          "GoTransfer grew gradually: from one car to our own network of reliable drivers and partners.",
+          "GoTransfer grew gradually: from a new family chapter with our own vehicle to a network of reliable drivers and partners.",
           "But the most important thing has never changed.",
           "We still want every person to feel not like a random passenger, but like our guest — someone who knows that if a question or unexpected situation arises, they can call or write to us and we will try to help.",
           "In this blog, I will share stories about our family, the everyday work of GoTransfer, life in Turkey and the people we meet. There will be useful travel advice, places worth discovering and true stories from our daily lives.",
-          "And this photograph with our first car will always remind me where it all began.",
+          "And this photograph will always remind me of the beginning of the journey and the important decisions that followed.",
           "With trust, great responsibility and a simple wish to make another person’s journey a little more peaceful."
         ]}
       ],
       tr: [
         { paragraphs: [
-          "Bu fotoğrafta ben, aracı bize satan kişi ve ilk arabamız var. Aracı 2023 yılında aldık. O günün ailemiz ve GoTransfer’ın geleceği için ne kadar önemli olacağını o zaman henüz bilmiyordum.",
+          "Bu fotoğraf, transfer sektöründeki yolculuğumun ilk günlerinden birini gösteriyor. 2023 yılında bu işe bir arkadaşımla birlikte başladık ve aracı ortaklaşa satın aldık. Başlangıç zordu: rezervasyonlar azdı ve zamanla işe bakışımız farklılaştı.",
+          "Ortaklığımız sona erdiğinde, aramızdaki konuları sakin biçimde çözebilmek ve yollarımıza ayrı devam edebilmek için çalışmaya bir süre ara verdim. Daha sonra ailemle kendi aracımızı aldık ve GoTransfer için aile işi olarak yeni bir dönem başlattık.",
           "Benim adım Anna. Yirmi yıldır Türkiye’de yaşıyorum. Eşim, çocuklarımız ve ben; bütün ailemiz burada. Türkiye çok uzun zamandır evimiz, ama insanın yabancı bir ülkede, özellikle de dili henüz bilmiyorken ne kadar zorlanabileceğini çok iyi hatırlıyorum.",
           "En sıradan işler bile gerçek bir sınava dönüşebilir. Bir şey sormanız, açıklamanız, anlaşmanız ya da karşınızdakini anlamanız gerekir; ama doğru kelimeleri bulamazsınız. Böyle anlarda yalnızca dilinizi konuşan değil, gerçekten yardım etmek isteyen birinin yanınızda olması çok değerlidir.",
           "Belki de GoTransfer’ın benim için araçlardan ve yolculuklardan çok daha fazlası olmasının nedeni budur."
         ]},
-        { heading: "İlk aracımız ve yolculuğumuzun başlangıcı", paragraphs: [
-          "2023 yılında ilk aracımızı aldık. Elbette çok mutlu bir gündü; ama bu mutlulukla birlikte büyük bir sorumluluk da geldi.",
+        { heading: "Başlangıç ve yeni bir dönem", paragraphs: [
+          "İlk deneyim bana bu işi ve beraberinde gelen büyük sorumluluğu öğretti. Ailemize ait araç ise bizim için yeni ve bağımsız bir dönemin başlangıcı oldu.",
           "Aracımıza binen kişinin bize yalnızca rotasını emanet etmediğini biliyorduk. Zamanını, güvenliğini, huzurunu ve bazen Türkiye hakkındaki ilk izlenimini de bize emanet ediyordu.",
           "Yabancı bir ülkeye ilk kez gelenleri özellikle iyi anlıyorum. Uçuştan sonra insan yorulabilir, ne yapacağını şaşırabilir veya endişelenebilir. Aracı nerede bulacağım? Şoföre nasıl ulaşacağım? Uçuş gecikirse ne olacak? Beni anlayacaklar mı?",
           "Bizimle yolculuk edenlerin bu kaygıları daha az yaşamasını istedik.",
@@ -130,27 +133,27 @@
           "Uluslararası transferde bu yalnızca bir kolaylık değildir. Huzur, güvenlik ve gerçekten duyulduğunuzu bilmenin verdiği güvendir."
         ]},
         { heading: "Özenle büyüyen bir aile işi", paragraphs: [
-          "GoTransfer adım adım büyüdü: ilk aracımızdan güvenilir şoför ve iş ortaklarından oluşan kendi ağımıza ulaştık.",
+          "GoTransfer adım adım büyüdü: kendi aracımızla başlayan yeni aile döneminden güvenilir şoför ve iş ortaklarından oluşan bir ağa ulaştık.",
           "Ama bizim için en önemli şey hiç değişmedi.",
           "Hâlâ her insanın kendini rastgele bir yolcu değil, misafirimiz gibi hissetmesini istiyoruz. Bir soru ya da beklenmedik durum olduğunda bize yazabileceğini veya arayabileceğini ve yardım etmeye çalışacağımızı bilsin istiyoruz.",
           "Bu blogda ailemizi, GoTransfer’ın işini, Türkiye’deki hayatı ve karşılaştığımız insanları anlatacağım. Yolcular için faydalı öneriler, ilginç yerler ve günlük hayatımızdan gerçek hikâyeler olacak.",
-          "İlk aracımızla çekilen bu fotoğraf ise bana her şeyin nerede başladığını daima hatırlatacak.",
+          "Bu fotoğraf bana yolculuğun başlangıcını ve sonrasında aldığımız önemli kararları daima hatırlatacak.",
           "Güvenle, büyük bir sorumlulukla ve başka bir insanın yolculuğunu biraz daha huzurlu hâle getirme isteğiyle."
         ]}
       ],
       de: [
-        { paragraphs: ["Auf diesem Foto sind ich, der Verkäufer und unser erstes Auto. Wir kauften es 2023, ohne zu ahnen, wie wichtig dieser Tag für unsere Familie und GoTransfer werden würde.", "Ich heiße Anna und lebe seit zwanzig Jahren mit meiner Familie in der Türkei. Ich erinnere mich gut daran, wie schwierig ein fremdes Land sein kann, wenn man seine Sprache noch nicht spricht.", "Darum ist GoTransfer für mich viel mehr als Autos und Fahrten: Es bedeutet, Menschen verständlich und ehrlich zu helfen."] },
-        { heading: "Unser erstes Auto und der Anfang", paragraphs: ["Mit dem ersten Auto kamen Freude und große Verantwortung. Unsere Gäste vertrauen uns ihre Zeit, Sicherheit und manchmal ihren ersten Eindruck von der Türkei an.", "Wir wollten sie nicht nur von A nach B bringen, sondern willkommen heißen, alles erklären und die Reise ruhig beginnen lassen."] },
+        { paragraphs: ["Dieses Foto zeigt einen der ersten Tage meines Weges im Transfergeschäft. 2023 begann ich dieses Geschäft gemeinsam mit einer Freundin; das Fahrzeug kauften wir zusammen. Der Anfang war schwierig: Es gab nur wenige Aufträge, und mit der Zeit entwickelten sich unsere Vorstellungen von der Arbeit auseinander.", "Nach dem Ende der Partnerschaft legte ich eine Pause ein, damit wir alles in Ruhe untereinander klären und getrennt weitergehen konnten. Später kauften meine Familie und ich ein eigenes Fahrzeug und begannen mit GoTransfer ein neues Kapitel als Familienunternehmen.", "Ich heiße Anna und lebe seit zwanzig Jahren mit meiner Familie in der Türkei. Ich erinnere mich gut daran, wie schwierig ein fremdes Land sein kann, wenn man seine Sprache noch nicht spricht.", "Darum ist GoTransfer für mich viel mehr als Autos und Fahrten: Es bedeutet, Menschen verständlich und ehrlich zu helfen."] },
+        { heading: "Der Anfang und ein neues Kapitel", paragraphs: ["Die erste Erfahrung zeigte mir, wie viel Verantwortung diese Arbeit mit sich bringt. Unser eigenes Familienfahrzeug wurde zum Beginn eines neuen, selbstständigen Kapitels.", "Wir wollten unsere Gäste nicht nur von A nach B bringen, sondern willkommen heißen, alles erklären und die Reise ruhig beginnen lassen."] },
         { heading: "Wir möchten, dass Gäste wiederkommen", paragraphs: ["Eine einzelne abgeschlossene Fahrt war für uns nie das wichtigste Ergebnis. Entscheidend ist, dass ein Gast zufrieden wiederkommt und uns seiner Familie oder Freunden empfiehlt.", "So entstand Schritt für Schritt ein Netzwerk aus persönlichen Empfehlungen und Vertrauen."] },
         { heading: "Heute ist GoTransfer mehr als ein Auto", paragraphs: ["Heute arbeiten wir mit sorgfältig ausgewählten Fahrern und Partnern, denen wir vertrauen. So können wir oft auch bei kurzfristigen Anfragen helfen.", "Hinter jeder Buchung stehen echte Menschen. Mit Russisch, Türkisch und Englisch helfen wir Gästen, Fahrern und Partnern, einander richtig zu verstehen."] },
-        { heading: "Ein Familienunternehmen, das mit Sorgfalt wächst", paragraphs: ["GoTransfer ist gewachsen, doch das Wichtigste blieb gleich: Jeder Fahrgast soll sich als unser Gast fühlen und wissen, dass er uns bei Fragen erreichen kann.", "In diesem Blog erzähle ich von unserer Familie, unserer Arbeit und unserem Leben in der Türkei. Das Foto mit dem ersten Auto erinnert mich daran, wo alles begann — mit Vertrauen, Verantwortung und dem Wunsch, eine Reise ein wenig ruhiger zu machen."] }
+        { heading: "Ein Familienunternehmen, das mit Sorgfalt wächst", paragraphs: ["GoTransfer ist gewachsen, doch das Wichtigste blieb gleich: Jeder Fahrgast soll sich als unser Gast fühlen und wissen, dass er uns bei Fragen erreichen kann.", "In diesem Blog erzähle ich von unserer Familie, unserer Arbeit und unserem Leben in der Türkei. Das Foto erinnert mich an den Beginn meines Weges und an die wichtigen Entscheidungen, die danach folgten."] }
       ],
       ar: [
-        { paragraphs: ["تظهر في هذه الصورة أنا والبائع وسيارتنا الأولى التي اشتريناها عام 2023. لم أكن أعرف يومها مدى أهمية هذه اللحظة لعائلتنا ولمستقبل GoTransfer.", "اسمي آنا وأعيش مع عائلتي في تركيا منذ عشرين عاماً. ما زلت أتذكر صعوبة العيش في بلد غريب عندما لا تعرف لغته.", "لهذا تعني GoTransfer لي أكثر بكثير من السيارات والرحلات؛ إنها تعني مساعدة الناس بوضوح وصدق."] },
-        { heading: "سيارتنا الأولى وبداية الطريق", paragraphs: ["جلبت السيارة الأولى فرحاً ومسؤولية كبيرة. فالضيف يأتمننا على وقته وسلامته وأحياناً على انطباعه الأول عن تركيا.", "لم نرد نقله من مكان إلى آخر فقط، بل أردنا استقباله ومساعدته وشرح كل شيء كي تبدأ رحلته بهدوء."] },
+        { paragraphs: ["تُظهر هذه الصورة أحد الأيام الأولى من مسيرتي في مجال النقل. في عام 2023 بدأت هذا العمل مع صديقة واشترينا السيارة معاً. كانت البداية صعبة، فالطلبات كانت قليلة، ومع الوقت اختلفت رؤيتنا للعمل.", "عندما انتهت الشراكة، توقفت عن العمل لفترة حتى نتمكن من تسوية الأمور بيننا بهدوء وتواصل كل واحدة طريقها بصورة مستقلة. وبعد ذلك اشترينا أنا وعائلتي سيارتنا الخاصة وبدأنا مرحلة جديدة لـ GoTransfer كعمل عائلي.", "اسمي آنا وأعيش مع عائلتي في تركيا منذ عشرين عاماً. ما زلت أتذكر صعوبة العيش في بلد غريب عندما لا تعرف لغته.", "لهذا تعني GoTransfer لي أكثر بكثير من السيارات والرحلات؛ إنها تعني مساعدة الناس بوضوح وصدق."] },
+        { heading: "البداية ومرحلة جديدة", paragraphs: ["علمتني التجربة الأولى طبيعة هذا العمل وحجم المسؤولية التي ترافقه. وأصبحت سيارتنا العائلية الخاصة بداية مرحلة جديدة ومستقلة لنا.", "لم نرد نقل ضيوفنا من مكان إلى آخر فقط، بل أردنا استقبالهم ومساعدتهم وشرح كل شيء كي تبدأ رحلتهم بهدوء."] },
         { heading: "نريد لضيوفنا أن يعودوا إلينا", paragraphs: ["لم يكن إتمام رحلة واحدة هو أهم نتيجة بالنسبة لنا. الأهم أن يكون الضيف راضياً ويعود إلينا وينصح عائلته وأصدقاءه بخدمتنا.", "وهكذا نشأت خطوة بعد خطوة شبكة من الناس مبنية على التوصيات الشخصية والثقة."] },
         { heading: "GoTransfer اليوم ليست سيارة واحدة", paragraphs: ["نعمل اليوم مع سائقين وشركاء مختارين بعناية ونثق بهم، لذلك يمكننا المساعدة حتى عندما يصل الطلب قبل الرحلة بوقت قصير.", "تقف وراء كل حجز أشخاص حقيقيون. وبفضل الروسية والتركية والإنجليزية نساعد الضيف والسائق والشريك على فهم بعضهم بدقة."] },
-        { heading: "عمل عائلي ينمو باهتمام", paragraphs: ["كبرت GoTransfer، لكن الأهم لم يتغير: نريد لكل راكب أن يشعر بأنه ضيفنا وأن يعرف أنه يستطيع التواصل معنا عند أي سؤال.", "سأروي في هذا المدونة قصص عائلتنا وعملنا وحياتنا في تركيا. وستذكرني صورة سيارتنا الأولى دائماً بأن كل شيء بدأ بالثقة والمسؤولية والرغبة في جعل رحلة شخص آخر أكثر هدوءاً."] }
+        { heading: "عمل عائلي ينمو باهتمام", paragraphs: ["كبرت GoTransfer، لكن الأهم لم يتغير: نريد لكل راكب أن يشعر بأنه ضيفنا وأن يعرف أنه يستطيع التواصل معنا عند أي سؤال.", "سأروي في هذه المدونة قصص عائلتنا وعملنا وحياتنا في تركيا. وستذكرني هذه الصورة دائماً ببداية الطريق والقرارات المهمة التي جاءت بعد ذلك."] }
       ]
     },
     signature: {
