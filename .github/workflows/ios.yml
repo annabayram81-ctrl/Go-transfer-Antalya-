@@ -1,0 +1,16 @@
+name: GoTransfer iOS
+on:
+  push:
+    branches: [codex/gotransfer-ios, main]
+    paths: ['ios/**', 'assets/app-icon-512.png', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: bash ios/prepare.sh
+      - run: xcodebuild -project ios/GoTransfer.xcodeproj -scheme GoTransfer -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
