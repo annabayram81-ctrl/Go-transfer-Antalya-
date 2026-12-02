@@ -5,18 +5,14 @@ plugins {
 
 android {
     namespace = "com.gotransfer.antalya"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.gotransfer.antalya"
-        minSdk = 23
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
-    }
-
-    buildFeatures {
-        buildConfig = true
+        minSdk = 24
+        targetSdk = 36
+        versionCode = 3
+        versionName = "1.0.2"
     }
 
     signingConfigs {

@@ -38,8 +38,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/return-transfer-ui.js", "destination": "/gift-promo.js" },
-    { "source": "/return-transfer-ui.css", "destination": "/gift-promo.css" },
     { "source": "/blog/:slug", "destination": "/api/blog-page?slug=:slug" },
     { "source": "/journeys/:slug", "destination": "/journey-detail" },
     {

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.graphics.Color
 import android.net.Uri
 import android.net.http.SslError
@@ -38,13 +39,14 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
-        keepSystemBarsVisible()
+        val isDebuggable = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+        WebView.setWebContentsDebuggingEnabled(isDebuggable)
 
         val webViewBackground = Color.parseColor("#0E1013")
         val root = FrameLayout(this).apply {
             setBackgroundColor(webViewBackground)
         }
+        applyAndroid16SystemBarInsets(root)
         webView = WebView(this).apply {
             layoutParams = FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -61,6 +63,7 @@ class MainActivity : Activity() {
         root.addView(webView)
         root.addView(errorView)
         setContentView(root)
+        keepSystemBarsVisible()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(
@@ -113,7 +116,7 @@ class MainActivity : Activity() {
         settings.domStorageEnabled = true
         settings.loadsImagesAutomatically = true
         settings.mediaPlaybackRequiresUserGesture = true
-        settings.userAgentString = "${settings.userAgentString} GoTransferAndroid/1.0"
+        settings.userAgentString = "${settings.userAgentString} GoTransferAndroid/1.0.2"
         settings.allowFileAccess = false
         settings.allowContentAccess = false
         settings.setSupportMultipleWindows(false)
@@ -141,15 +144,17 @@ class MainActivity : Activity() {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             window.setDecorFitsSystemWindows(true)
-            window.insetsController?.apply {
-                show(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
-                systemBarsBehavior = WindowInsetsController.BEHAVIOR_DEFAULT
-                setSystemBarsAppearance(
-                    WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
-                        WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
-                    WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
-                        WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
-                )
+            window.decorView.post {
+                window.insetsController?.apply {
+                    show(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
+                    systemBarsBehavior = WindowInsetsController.BEHAVIOR_DEFAULT
+                    setSystemBarsAppearance(
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                            WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                            WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+                    )
+                }
             }
             return
         }
@@ -157,6 +162,18 @@ class MainActivity : Activity() {
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility =
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+    }
+
+    private fun applyAndroid16SystemBarInsets(root: View) {
+        if (Build.VERSION.SDK_INT < 36) {
+            return
+        }
+
+        root.setOnApplyWindowInsetsListener { view, windowInsets ->
+            val systemBars = windowInsets.getInsets(WindowInsets.Type.systemBars())
+            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            windowInsets
+        }
     }
 
     private fun buildErrorView(): View {
