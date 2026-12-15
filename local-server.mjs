@@ -3,6 +3,7 @@ import { extname, join, normalize } from "node:path";
 import { createServer } from "node:http";
 import routeHandler from "./api/route-page.js";
 import placeHandler from "./api/place-page.js";
+import blogHandler from "./api/blog-page.js";
 import homeHandler from "./api/home-page.js";
 
 const root = process.cwd();
@@ -35,6 +36,13 @@ createServer(async (request, response) => {
   const url = new URL(request.url || "/", `http://localhost:${port}`);
   const localized = url.pathname.match(/^\/(ru|en|tr|de|ar)(?:\/(routes|places)\/([a-z0-9-]+))?\/?$/);
   const legacy = url.pathname.match(/^\/(routes|places)\/([a-z0-9-]+)\/?$/);
+
+  if (url.pathname === "/blog") url.pathname = "/blog.html";
+  const blog = url.pathname.match(/^\/blog\/([a-z0-9-]+)$/);
+  if (blog) {
+    await blogHandler({ query: { slug: blog[1] }, method: request.method }, apiResponse(response));
+    return;
+  }
 
   if (localized) {
     const [, lang, type, slug] = localized;
