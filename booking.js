@@ -1,3 +1,5 @@
+import { STANDARD_TARIFF_TIER } from "./pricing.js";
+
 const config = {
   whatsappPhone: "905346801828",
   telegramUsername: "AnnaBayram07",
@@ -9,21 +11,21 @@ const config = {
       airport: true,
     },
     { id: "lara", name: "Lara", prices: [35, 40, 45] },
-    { id: "kundu", name: "Kundu", prices: [35, 40, 45] },
-    { id: "belek", name: "Belek", prices: [40, 45, 50] },
-    { id: "bogazkent", name: "Boğazkent", prices: [45, 50, 55] },
-    { id: "colakli", name: "Çolaklı", prices: [50, 55, 60] },
-    { id: "side", name: "Side", prices: [55, 60, 65] },
-    { id: "sorgun", name: "Sorgun", prices: [55, 60, 65] },
-    { id: "kizilot", name: "Kızılot", prices: [65, 70, 75] },
-    { id: "okurcalar", name: "Okurcalar", prices: [70, 75, 80] },
-    { id: "incikum", name: "İncekum", prices: [70, 75, 80] },
-    { id: "avsallar", name: "Avsallar", prices: [70, 75, 80] },
-    { id: "turkler", name: "Türkler", prices: [75, 80, 85] },
-    { id: "konakli", name: "Konaklı", prices: [75, 80, 85] },
-    { id: "alanya", name: "Alanya", prices: [80, 85, 90] },
-    { id: "mahmutlar", name: "Mahmutlar", prices: [95, 100, 105] },
-    { id: "gazipasa", name: "Gazipaşa", prices: [120, 130, 140] },
+    { id: "kundu", name: "Kundu", prices: [40, 45, 50] },
+    { id: "belek", name: "Belek", prices: [45, 50, 55] },
+    { id: "bogazkent", name: "Boğazkent", prices: [50, 55, 60] },
+    { id: "colakli", name: "Çolaklı", prices: [55, 60, 65] },
+    { id: "side", name: "Side", prices: [60, 65, 70] },
+    { id: "sorgun", name: "Sorgun", prices: [60, 65, 70] },
+    { id: "kizilot", name: "Kızılot", prices: [70, 75, 80] },
+    { id: "okurcalar", name: "Okurcalar", prices: [75, 80, 85] },
+    { id: "incikum", name: "İncekum", prices: [75, 80, 85] },
+    { id: "avsallar", name: "Avsallar", prices: [75, 80, 85] },
+    { id: "turkler", name: "Türkler", prices: [80, 85, 90] },
+    { id: "konakli", name: "Konaklı", prices: [80, 85, 90] },
+    { id: "alanya", name: "Alanya", prices: [85, 90, 95] },
+    { id: "mahmutlar", name: "Mahmutlar", prices: [100, 105, 110] },
+    { id: "gazipasa", name: "Gazipaşa", prices: [125, 135, 145] },
     { id: "konyaalti", name: "Konyaaltı", prices: [35, 40, 45] },
     { id: "beldibi", name: "Beldibi", prices: [50, 55, 60] },
     { id: "goynuk", name: "Göynük", prices: [50, 55, 60] },
@@ -34,7 +36,7 @@ const config = {
     { id: "adrasan", name: "Adrasan", prices: [80, 85, 90] },
   ],
   tariffTiers: [
-    { label: "1-3 пассажира", min: 1, max: 3, priceIndex: 0, base: 24.13, perKm: 0.49 },
+    STANDARD_TARIFF_TIER,
     { label: "4-6 пассажиров", min: 4, max: 6, priceIndex: 1, base: 28.35, perKm: 0.503 },
     { label: "7-9 пассажиров", min: 7, max: 9, priceIndex: 2, base: 32.57, perKm: 0.515 },
     { label: "10-20 пассажиров", min: 10, max: 20, priceIndex: 2, base: 32.57, perKm: 0.515, extraPassengerRate: 0.2 },
@@ -118,6 +120,18 @@ const routeDistancesKm = [
   [75,79.3,81.1,100.1,108.2,124.3,134.1,138.4,155.5,164.6,170.5,172.4,178.2,183.3,193.8,205.3,237.6,51.4,32.5,24.2,16.1,14.2,9.7,0,35.6],
   [107.8,112.1,113.9,133,141,157.1,166.9,171.2,188.3,197.4,203.3,205.2,211,216.1,226.6,238.1,270.4,84.2,65.3,57,48.9,47,42.5,35.5,0],
 ];
+
+globalThis.GoTransferRouteCatalog = Object.freeze({
+  locations: config.locations,
+  tariffTiers: config.tariffTiers,
+  routeMatrixIds,
+  routeDistancesKm,
+  supplementalDistancesKm: Object.freeze({ kas: 203.5 }),
+  getDistanceFromAirport(destinationId) {
+    const destinationIndex = routeMatrixIds.indexOf(destinationId);
+    return destinationIndex >= 0 ? routeDistancesKm[0]?.[destinationIndex] ?? null : this.supplementalDistancesKm[destinationId] ?? null;
+  },
+});
 
 const translations = {
   ru: {
@@ -1379,6 +1393,7 @@ function setLanguage(language) {
 
   currentLanguage = language;
   localStorage.setItem("gotransfer-language", language);
+  document.cookie = `gotransfer-language=${language}; Max-Age=31536000; Path=/; SameSite=Lax`;
   applyTranslations();
   updateDateDisplay();
   updateQuote();
@@ -1435,6 +1450,12 @@ function getInitialLanguage() {
 
   if (translations[savedLanguage]) {
     return savedLanguage;
+  }
+
+  const browserLanguages = navigator.languages || [navigator.language];
+  for (const locale of browserLanguages) {
+    const language = String(locale || "").toLowerCase().split("-")[0];
+    if (translations[language]) return language;
   }
 
   return isLikelyRussianRegion() ? "ru" : "en";
